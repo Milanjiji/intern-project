@@ -1,0 +1,133 @@
+.sidebar {
+            width: 16vw;
+            height: 100vh;
+            padding: 16px;
+            overflow-y: auto;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 8px;
+            color: #9ca3af;
+            font-size: 12px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 2px;
+            transition: background 0.2s;
+        }
+
+        .menu-item:hover {
+            background: #e5e5e5;
+        }
+
+        .menu-item.active {
+            color: #1f2937;
+            font-weight: 500;
+        }
+
+        .menu-item svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+        }
+
+        .section {
+            margin-top: 8px;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 4px 8px;
+            color: #1f2937;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-bottom: 2px;
+        }
+
+        .section-header:hover {
+            background: #e5e5e5;
+        }
+
+        .section-header .icon-left {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-header svg {
+            width: 18px;
+            height: 18px;
+        }
+
+        .badge {
+            background: #dc2626;
+            color: white;
+            font-size: 11px;
+            font-weight: 600;
+            padding: 2px 1px;
+            border-radius: 4px;
+            min-width: 20px;
+            text-align: center;
+        }
+
+        .submenu {
+            margin-left: 0;
+            border-left: 1px solid #d1d5db;
+            padding-left: 18px;
+            margin-left: 12px;
+        }
+
+        .submenu .menu-item {
+            padding: 6px 8px;
+            font-size: 14px;
+            color: #1f2937;
+        }
+
+        .submenu .menu-item.highlight {
+            color: #dc2626;
+            font-weight: 500;
+        }
+
+        .submenu-nested {
+            border-left: 1px solid #d1d5db;
+            margin-left: 0;
+            padding-left: 12px;
+        }
+
+        .chevron {
+            transition: transform 0.2s;
+        }
+
+        .chevron.open {
+            transform: rotate(180deg);
+        }
+
+        .collapsed {
+            display: none;
+        }
+
+        .manage-folders {
+            display: flex;
+            align-items: center;
+            padding: 8px 12px;
+            color: #9ca3af;
+            font-size: 14px;
+            cursor: pointer;
+            border-radius: 4px;
+            margin-top: 16px;
+        }
+
+        .manage-folders:hover {
+            background: #e5e5e5;
+        }
+
+        .manage-folders svg {
+            width: 18px;
+            height: 18px;
+            margin-right: 12px;
+        }

@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sales Dashboard</title>
+    <link rel="stylesheet" href="./style.css">
+    <link rel="stylesheet" href="./sidebar.css">
+    <link rel="stylesheet" href="./dashboard.css">
+    <link rel="stylesheet" href="./sdp.css">
+</head>
+<body>
+    <header class="app-header">
+        <div class="app-header-inner">
+
+            <!-- LEFT -->
+            <div class="app-header-left">
+                <div class="app-name-icon">
+                    <p>C</p>
+                </div>
+                <span class="app-title">
+                    Codename.com
+                    <span class="app-title-arrow">▾</span>
+                </span>
+            </div>
+
+            <!-- CENTER -->
+            <div class="app-header-center">
+                <input
+                    type="text"
+                    class="app-search"
+                    placeholder='Try searching "insights"'
+                />
+            </div>
+
+            <!-- RIGHT -->
+            <div class="app-header-right">
+                <button class="app-icon-btn">☰</button>
+                <div class="app-avatar"></div>
+                <button class="app-icon-btn app-add-btn">＋</button>
+            </div>
+
+        </div>
+    </header>
+    <div class="app-container" >
+        <!-- app-nav -->
+        <div class="app-nav" >
+            <div class="app-nav-icons" >
+                <div>
+                    <button>i</button>
+                    <button>i</button>
+                    <button>i</button>
+                    <button>i</button>
+                    <button>i</button>
+                </div>
+                <div>
+                    <button>i</button>
+                    <button>i</button>
+                </div>
+            </div>
+            
+            <div class="sidebar">
+                <!-- Starred -->
+                <div class="menu-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z"></path>
+                    </svg>
+                    <span>Starred</span>
+                </div>
+
+                <!-- Recent -->
+                <div class="menu-item">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    <span>Recent</span>
+                </div>
+
+                <!-- Sales list -->
+                <div class="section">
+                    <div class="section-header">
+                        <span>Sales list</span>
+                    </div>
+                </div>
+
+                <!-- Goals -->
+                <div class="section">
+                    <div class="section-header">
+                        <span>Goals</span>
+                    </div>
+                </div>
+
+                <!-- Dashboard -->
+                <div class="section">
+                    <div class="section-header" onclick="toggleSection('dashboard')">
+                        <span>Dashboard</span>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                    </div>
+                    
+                    <div id="dashboard" class="submenu">
+                        <div class="menu-item">Codename</div>
+                        
+                        <div class="section-header" onclick="toggleSection('shared'); event.stopPropagation();">
+                            <span>Shared with me</span>
+                            <svg class="chevron open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        
+                        <div id="shared" class="submenu-nested">
+                            <div class="menu-item">Cargo2go</div>
+                            <div class="menu-item">
+                                Cloudz3r
+                                <span class="badge" style="margin-left: auto;">2</span>
+                            </div>
+                            <div class="menu-item">Idioma</div>
+                            <div class="menu-item">Syllables</div>
+                            <div class="menu-item">x-0b</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Reports -->
+                <div class="section">
+                    <div class="section-header" onclick="toggleSection('reports')">
+                        <span>Reports</span>
+                        <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                        </svg>
+                    </div>
+                    
+                    <div id="reports" class="submenu">
+                        <div class="section-header" onclick="toggleSection('share-with-me'); event.stopPropagation();">
+                            <span>Share with me</span>
+                            <svg class="chevron open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        
+                        <div id="share-with-me" class="submenu-nested">
+                            <div class="menu-item">Deals by user</div>
+                            <div class="menu-item">Deal duration</div>
+                        </div>
+
+                        <div class="section-header" onclick="toggleSection('my-reports'); event.stopPropagation();">
+                            <span>My reports</span>
+                            <svg class="chevron open" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                            </svg>
+                        </div>
+                        
+                        <div id="my-reports" class="submenu-nested">
+                            <div class="menu-item">Emails received</div>
+                            <div class="menu-item">Deal duration</div>
+                            <div class="menu-item highlight">New report</div>
+                            <div class="menu-item">
+                                Analytics
+                                <span class="badge" style="margin-left: auto;">7</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Manage folders -->
+                <div class="manage-folders">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"></path>
+                    </svg>
+                    <span>Manage folders</span>
+                </div>
+            </div>
+
+        </div>
+
+        <div class="dashboard">
+            <!-- Header -->
+            <div class="header">
+                <div class="user-tabs">
+                    <div class="add-btn">+</div>
+                    <div class="user-tab">
+                        <div class="user-avatar" style="background: #fbbf24;"></div>
+                        <span>Armin A.</span>
+                    </div>
+                    <div class="user-tab">
+                        <div class="user-avatar" style="background: #f97316;"></div>
+                        <span>Eren Y.</span>
+                    </div>
+                    <div class="user-tab">
+                        <div class="user-avatar" style="background: #3b82f6;"></div>
+                        <span>Mikasa A.</span>
+                    </div>
+                    <div class="user-tab-c-container" >
+                        <div class=" active user-tab-c">
+                            <span>C</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <div class="icon-btn">⚡</div>
+                    <div class="icon-btn">↓</div>
+                    <div class="icon-btn">⎙</div>
+                </div>
+            </div>
+
+            <!-- Title section -->
+            <div class="title-section">
+                <h1 class="page-title">New report</h1>
+                <div class="timeframe-toggle">
+                    <div class="toggle-switch"></div>
+                    <span style="font-size: 12px; color: #6b7280; font-weight: 500;">Timeframe</span>
+                    <div class="date-selector">Sep 1 - Nov 30, 2023 </div>
+                </div>
+            </div>
+
+            <!-- Revenue section -->
+            <div class="revenue-section-container">
+                <div class="revenue-section">
+                    <div class="revenue-label">Revenue</div>
+                    <div class="revenue-value">
+                        <span class="revenue-amount">$528,976</span>
+                        <span class="revenue-previous">.82</span>
+                        <span class="badge badge-red">↗ 7.9%</span>
+                        <span class="badge badge-pink">$27,335.09</span>
+                    </div>
+                    <div class="revenue-comparison">vs prev. $501,641.73 Jun 1 - Aug 31, 2023 ▾</div>
+                </div>
+
+                <!-- Cards row -->
+                <div class="cards-row">
+                    <div class="card" style="">
+                        <div class="card-label">Top sales</div>
+                        <div class="card-value">72</div>
+                        <div class="card-subtitle">
+                            <div style="display: flex; align-items: center; gap: 8px;">
+                                <div class="user-avatar" style="width: 20px; height: 20px; background: #3b82f6;"></div>
+                                <span>Mikasa</span>
+                            </div>
+                            <span>›</span>
+                        </div>
+                    </div>
+
+                    <div class="card card-dark" style="">
+                        <div class="star-icon">☆</div>
+                        <div class="card-label">Best deal</div>
+                        <div class="card-value">$42,300</div>
+                        <div class="card-subtitle">
+                            <span>Rolf Inc.</span>
+                            <span>⊙</span>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-label">Deals</div>
+                        <div class="card-badge">266</div>
+                        <div class="card-change">↘ 5</div>
+                    </div>
+
+                    <div class="card card-highlighted">
+                        <div class="card-label">Value</div>
+                        <div class="card-badge">628k</div>
+                        <div class="card-change">↗ 7.9%</div>
+                    </div>
+
+                    <div class="card">
+                        <div class="card-label">Win rate</div>
+                        <div class="card-badge">44%</div>
+                        <div class="card-change">↗ 1.2%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats bar -->
+            <div class="stats-bar">
+                <div class="status-bar-container" >
+                    <div class="stat-item" style="width: 20vw;">
+                        <div class="stat-item-left" >
+                            <div class="stat-avatar" style="background: #fbbf24;"></div>
+                            <div>
+                                <div class="stat-value">$209,633</div>
+                            </div>
+                        </div>
+                        <div class="stat-percent">39.63%</div>
+                    </div>
+
+                    <div class="stat-item" style="width: 12vw;" >
+                        <div class="stat-item-left"  >
+                            <div class="stat-avatar" style="background: #3b82f6;"></div>
+                            <div>
+                                <div class="stat-value">$156,841</div>
+                            </div>
+                        </div>
+                        <div class="stat-percent">29.65%</div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-item-left" >
+                            <div class="stat-avatar" style="background: #f97316;"></div>
+                            <div>
+                                <div class="stat-value">$117,115</div>
+                            </div>
+                        </div>
+                        <div class="stat-percent">22.14%</div>
+                    </div>
+
+                    <div class="stat-item" style="background-color: #ebf0e8;">
+                        <div class="stat-item-left" >
+                            <div class="stat-avatar" style="background: #1f2937;"></div>
+                            <div>
+                                <div class="stat-value">$45,386</div>
+                            </div>
+                        </div>
+                        <div class="stat-percent">8.58%</div>
+                    </div>
+                </div>
+
+                <button class="details-btn">Details</button>
+            </div>
+
+            <div class="content-grid" >
+                <div class="content-grid-left" >
+                    <div class="content-grid-left-top">
+                        <div class="platform-card">
+                            <div class="platform-header">
+                                <div class="icon-btn" style="background-color: #f3f4f6; border: none;">☰</div>
+                                <div class="filter-pill">Filters ≡</div>
+                            </div>
+
+                            <div class="platform-list">
+                                <div class="platform-row">
+                                    <div class="platform-left">
+                                        <div class="logo dribbble">🏀</div>
+                                        <span>Dribbble</span>
+                                    </div>
+                                    <div class="platform-right">
+                                        <span class="amount">$227,459</span>
+                                        <span class="percent">43%</span>
+                                    </div>
+                                </div>
+
+                                <div class="platform-row">
+                                    <div class="platform-left">
+                                        <div class="logo instagram">📸</div>
+                                        <span>Instagram</span>
+                                    </div>
+                                    <div class="platform-right">
+                                        <span class="amount">$142,823</span>
+                                        <span class="percent">27%</span>
+                                    </div>
+                                </div>
+
+                                <div class="platform-row">
+                                    <div class="platform-left">
+                                        <div class="logo behance">Be</div>
+                                        <span>Behance</span>
+                                    </div>
+                                    <div class="platform-right">
+                                        <span class="amount">$89,935</span>
+                                        <span class="percent">11%</span>
+                                    </div>
+                                </div>
+
+                                <div class="platform-row">
+                                    <div class="platform-left">
+                                        <div class="logo google">G</div>
+                                        <span>Google</span>
+                                    </div>
+                                    <div class="platform-right">
+                                        <span class="amount">$37,028</span>
+                                        <span class="percent">7%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="referrer-card">
+                            <div class="platform-header" style="margin-bottom: -8px;">
+                                <div class="icon-btn" style="background-color: #f3f4f6; border: none;">☰</div>
+                                <div class="filter-pill">Filters ≡</div>
+                            </div>
+
+                            <div class="bars">
+                                <div class="bar small">
+                                <span class="logo behance">Be</span>
+                                </div>
+
+                                <div class="bar tall">
+                                <span class="logo dribbble">🏀</span>
+                                </div>
+
+                                <div class="bar medium">
+                                <span class="logo google">G</span>
+                                </div>
+
+                                <div class="bar short">
+                                <span class="logo instagram">📸</span>
+                                </div>
+
+                                <div class="bar striped">
+                                <span class="logo bag">👜</span>
+                                </div>
+                            </div>
+
+                            <div class="referrer-title">
+                                Deals amount<br />
+                                <strong>by referrer category</strong> ▾
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="pv-dashboard">
+                        <div class="pv-header">
+                            <div class="pv-platform-selector">
+                                <div class="pv-logo">
+                                    <svg viewBox="0 0 24 24">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/>
+                                    </svg>
+                                </div>
+                                <div class="pv-platform-text">
+                                    <span class="pv-platform-label">Platform value</span>
+                                    <span class="pv-platform-name">Dribbble ∨</span>
+                                </div>
+                            </div>
+                            <div class="pv-tabs">
+                                <div class="pv-tab pv-active">Revenue</div>
+                                <div class="pv-tab">Leads</div>
+                                <div class="pv-tab">W/L</div>
+                            </div>
+                        </div>
+
+                        <div class="pv-content">
+                            <div class="pv-summary-card">
+                                <div class="pv-metric">
+                                    <div class="pv-metric-label">Revenue</div>
+                                    <div class="pv-metric-value">$18,552</div>
+                                </div>
+                                <div class="pv-metric">
+                                    <div class="pv-metric-label">Leads</div>
+                                    <div class="pv-metric-value">373</div>
+                                    <div class="pv-metric-sub">97/276</div>
+                                </div>
+                                <div class="pv-metric">
+                                    <div class="pv-metric-label">Win/lose</div>
+                                    <div class="pv-metric-value">16%</div>
+                                    <div class="pv-metric-sub">51/318</div>
+                                </div>
+                            </div>
+
+                            <div class="pv-chart-container">
+                                <div class="pv-y-axis">
+                                    <span>$14,500</span>
+                                    <span>$11,000</span>
+                                    <span>$7,500</span>
+                                    <span>$4,000</span>
+                                </div>
+                                <div class="pv-chart">
+                                    <div class="pv-chart-column">
+                                        <div class="pv-value-label">$6,901</div>
+                                        <div class="pv-bars">
+                                            <div class="pv-bar pv-striped" style="height: 95px;"></div>
+                                            <div class="pv-bar pv-solid" style="height: 85px;"></div>
+                                            <div class="pv-bar pv-solid" style="height: 85px;"></div>
+                                        </div>
+                                        <div class="pv-month-label">Sep</div>
+                                        <div class="pv-avatars">
+                                            <div class="pv-avatar"></div>
+                                            <div class="pv-avatar"></div>
+                                            <div class="pv-avatar"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pv-chart-column" style="margin-left: -110px;">
+                                        <div class="pv-value-label">$11,035</div>
+                                        <div class="pv-bars">
+                                            <div class="pv-bar pv-striped" style="height: 160px;"></div>
+                                            <div class="pv-bar pv-solid" style="height: 130px;"></div>
+                                            <div class="pv-bar pv-solid" style="height: 130px;"></div>
+                                        </div>
+                                        <div class="pv-month-label">Oct</div>
+                                        <div class="pv-avatars">
+                                            <div class="pv-avatar"></div>
+                                            <div class="pv-avatar"></div>
+                                            <div class="pv-avatar"></div>
+                                        </div>
+                                    </div>
+
+                                    <div class="pv-chart-column" style="margin-left: -110px;" >
+                                        <div class="pv-value-label">$8,288</div>
+                                        <div class="pv-bars">
+                                            <div class="pv-bar pv-striped" style="height: 120px;"></div>
+                                            <div class="pv-bar pv-solid" style="height: 105px;"></div>
+                                            <div class="pv-bar pv-solid" style="height: 105px;"></div>
+                                        </div>
+                                        <div class="pv-month-label">Nov</div>
+                                        <div class="pv-avatars">
+                                            <div class="pv-avatar"></div>
+                                            <div class="pv-avatar"></div>
+                                            <div class="pv-avatar"></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>    
+
+                </div>
+
+                <div class="sdp-panel">
+                    <!-- Header Row -->
+                    <div class="sdp-header-row">
+                        <div>Sales</div>
+                        <div>Revenue</div>
+                        <div>Leads</div>
+                        <div>KPI</div>
+                        <div>W/L</div>
+                        <div></div>
+                    </div>
+
+                    <!-- User Row 1 -->
+                    <div class="sdp-user-row">
+                        <div class="sdp-user-info">
+                            <img src="https://i.pravatar.cc/150?img=12" alt="Avatar" class="sdp-user-avatar">
+                            <span class="sdp-user-name">Armin A.</span>
+                        </div>
+                        <div class="sdp-revenue">$209,633</div>
+                        <div class="sdp-metric">
+                            <span class="sdp-badge-dark">41</span>
+                            <span class="sdp-number">118</span>
+                        </div>
+                        <div class="sdp-kpi">0.84</div>
+                        <div class="sdp-percentage">31%</div>
+                        <div class="sdp-wl-metric">
+                            <span class="sdp-badge-dark">12</span>
+                            <span class="sdp-number">29</span>
+                        </div>
+                    </div>
+
+                    <!-- User Row 2 - Highlighted -->
+                    <div class="sdp-highlighted-user" >
+                        <div class="sdp-user-row sdp-highlighted">
+                            <div class="sdp-user-info">
+                                <img src="https://i.pravatar.cc/150?img=45" alt="Avatar" class="sdp-user-avatar">
+                                <span class="sdp-user-name">Mikasa A.</span>
+                            </div>
+                            <div class="sdp-revenue">$156,841</div>
+                            <div class="sdp-metric">
+                                <span class="sdp-badge-dark">54</span>
+                                <span class="sdp-number">103</span>
+                            </div>
+                            <div class="sdp-kpi">0.89</div>
+                            <div class="sdp-percentage">39%</div>
+                            <div class="sdp-wl-metric">
+                                <span class="sdp-badge-dark">21</span>
+                                <span class="sdp-number">33</span>
+                            </div>
+                            
+                        </div>
+
+                        <!-- Badges Row -->
+                        <div class="sdp-badges-row">
+                            <div class="sdp-badge-pill">Top sales 💪</div>
+                            <div class="sdp-badge-pill">Sales streak 🔥</div>
+                            <div class="sdp-badge-pill">Top review 👍</div>
+                        </div>
+
+                        <!-- Platforms Section -->
+                        
+
+                        <!-- Chart Section -->
+                        <div class="sdp-chart-section">
+                            <div class="sdp-chart-header">
+                                <div class="sdp-chart-title">Sales dynamic</div>
+                                <div class="sdp-chart-arrow">↗</div>
+                            </div>
+                            
+                            <div class="sdp-chart-container">
+                                <div class="sdp-chart-weeks">
+                                    <span>W 1</span>
+                                    <span>W 3</span>
+                                    <span>W 5</span>
+                                    <span>W 7</span>
+                                    <span>W 9</span>
+                                    <span>W 11</span>
+                                </div>
+                                
+                                <svg class="sdp-chart-canvas" viewBox="0 0 700 120" preserveAspectRatio="none">
+                                    <!-- Light line (background) -->
+                                    <polyline
+                                        class="sdp-chart-line-light"
+                                        points="0,70 50,75 100,65 150,68 200,72 250,60 300,58 350,62 400,68 450,65 500,70 550,62 600,58 650,65 700,70"
+                                    />
+                                    
+                                    <!-- Main line (foreground) -->
+                                    <polyline
+                                        class="sdp-chart-line"
+                                        points="0,80 50,82 100,78 150,72 200,68 250,65 300,70 350,75 400,72 450,78 500,82 550,75 600,65 650,58 700,55"
+                                    />
+                                </svg>
+                                
+                                <div class="sdp-chart-gradient"></div>
+                                
+                                <!-- Markers -->
+                                <div class="sdp-chart-marker" style="bottom: 65px; left: 18%; background: #3b82f6;">
+                                    <span>B</span>
+                                    <div class="sdp-marker-badge"></div>
+                                </div>
+                                
+                                <div class="sdp-chart-marker" style="bottom: 45px; left: 50%; background: #f97316;">
+                                    <span>E</span>
+                                    <div class="sdp-marker-badge"></div>
+                                </div>
+                                
+                                <div class="sdp-chart-marker" style="bottom: 75px; left: 82%; background: #3b82f6;">
+                                    <span>M</span>
+                                    <div class="sdp-marker-badge"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- User Row 3 -->
+                        
+                    </div>
+
+                    <div class="sdp-user-row"> 
+                        <div class="sdp-user-info">
+                            <img src="https://i.pravatar.cc/150?img=33" alt="Avatar" class="sdp-user-avatar">
+                            <span class="sdp-user-name">Eren Y.</span>
+                        </div>
+                        <div class="sdp-revenue">$117,115</div>
+                        <div class="sdp-metric">
+                            <span class="sdp-badge-dark">22</span>
+                            <span class="sdp-number">84</span>
+                        </div>
+                        <div class="sdp-kpi">0.79</div>
+                        <div class="sdp-percentage">32%</div>
+                        <div class="sdp-wl-metric">
+                            <span class="sdp-badge-dark">7</span>
+                            <span class="sdp-number">15</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+
+        </div>
+    </div>
+    
+</body>
+
+<script>
+    function toggleSection(id) {
+        const element = document.getElementById(id);
+        const chevrons = document.querySelectorAll('.chevron');
+        
+        if (element.classList.contains('collapsed')) {
+            element.classList.remove('collapsed');
+        } else {
+            element.classList.add('collapsed');
+        }
+    }
+</script>
+</html>
